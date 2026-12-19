@@ -1,6 +1,16 @@
-# EX280 practice · Budget for a rolling update
+# Project quota for a rolling update
 
-**Target time** 6 minutes · **Skill** Project quotas · **Mode** Paper or lab dry run
+Independent practice exercise · Based on public objectives · 19 December 2026
+
+## Study alignment
+
+[EX280](https://www.redhat.com/en/services/training/red-hat-certified-openshift-administrator-exam) covers project quotas in the developer self-service
+objectives. [DO280](https://www.redhat.com/en/services/training/red-hat-openshift-administration-ii-configuring-a-production-cluster) covers resource quotas for shared clusters.
+The surge count and resource requests below are practice inputs.
+
+[Red Hat reference · Quotas in OpenShift 4.22](https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/html/building_applications/quotas)
+
+## Task
 
 A dedicated project has a four-replica Deployment. Each pod requests 250m CPU
 and 256Mi memory. During an update allow one surge pod. Assume no other
@@ -11,7 +21,7 @@ Write a project quota named `rollout-budget` for exactly that peak pod count
 and those aggregate CPU and memory requests. Determine whether a sixth
 identical pod would fit.
 
-**Exam habit** Write down the units and whether the task concerns requests,
+**Practice tip** Write down the units and whether the task concerns requests,
 limits or object counts before generating YAML.
 
 <details>
@@ -38,12 +48,15 @@ the manifest without persisting it. Replace `study` with the lab project.
 oc create --dry-run=server -n study -f budget.yaml -o yaml
 ```
 
-**Pass criteria** The response shows the correct project and all three hard
+**Self-check** The response shows the correct project and all three hard
 limits under `spec.hard`. A sixth pod would require 1500m CPU and 1536Mi.
 The dry run validates the quota object only. It does not test enforcement.
 In a real rollout, terminating pods and other workloads may need extra headroom.
 
-**Try again** With two surge pods, the peak becomes six and the sixth fits.
+**Try again** Set the desired surge to two. The original quota still blocks
+a sixth simultaneous pod. To allow six, increase all three hard limits to
+six pods, 1500m CPU and 1536Mi memory. Raising the pod count alone leaves
+both resource budgets exhausted.
 
 </details>
 

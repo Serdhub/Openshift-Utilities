@@ -1,6 +1,18 @@
-# EX280 practice · An admitted route returns 503
+# Service selectors behind an admitted route
 
-**Target time** 8 minutes · **Skill** Isolate a service wiring error · **Mode** Offline
+Independent practice exercise · Based on public objectives · 19 December 2026
+
+## Study alignment
+
+[EX280](https://www.redhat.com/en/services/training/red-hat-certified-openshift-administrator-exam) covers configuring Services and matching labels to
+selectors. [DO180](https://www.redhat.com/en/services/training/red-hat-openshift-administration-i-operating-a-production-cluster) covers diagnosing application connectivity.
+In this exercise the route is already admitted. The task tests Service
+configuration, not route creation. The HTTP status alone cannot identify
+the cause.
+
+[Red Hat reference · Service API in OpenShift 4.22](https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/html/network_apis/service-v1)
+
+## Task
 
 A route named `shop` is admitted by the intended router. Its target is the
 Service `shop`, port `http`. Two ready pods carry `app=store,tier=web`,
@@ -24,7 +36,7 @@ spec:
 Identify the single field that needs changing. Write the smallest correction
 and decide what evidence would confirm it. Do not change the route or pods.
 
-**Exam habit** Draw three separate links on paper. Follow the route target,
+**Practice tip** Draw three separate links on paper. Follow the route target,
 the Service selector and the backend port independently.
 
 <details>
@@ -49,7 +61,8 @@ oc -n study patch svc shop --type=merge --dry-run=server -o yaml \
   -p '{"spec":{"selector":{"app":"store"}}}'
 ```
 
-**Pass criteria** The preview retains `tier=web` and port 8080. After an
+**Self-check** The preview selects both `app=store` and
+`tier=web`. It retains port 80 and target port 8080. After an
 actual correction in a lab, the slices should cover both ready pods and the
 expected port. Verify the application response too. Admission alone says
 nothing about backend health.

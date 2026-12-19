@@ -69,21 +69,34 @@ A check is a point-in-time observation. Route admission does not test HTTP.
 Pod restart counts are cumulative for the current pod, with no time window.
 Completed pods are skipped. Rollouts cover Deployments only.
 
-## Four exam practice exercises
+## Four independent study exercises
 
-Try each scenario before opening its solution. The tasks are original
-practice material for self-study. Use a disposable lab for optional CLI
-steps. No private exam questions or special exam-environment tools are
-required. Review the current [EX280](https://www.redhat.com/en/services/training/red-hat-certified-openshift-administrator-exam)
-and [EX316](https://www.redhat.com/en/services/training/red-hat-certified-specialist-openshift-virtualization-ex316)
-objectives before scheduling an exam.
+These are original community exercises. Red Hat publishes the objectives and
+course outlines linked below. The scenarios, sample data, solutions and
+self-checks were written for this repository. They are not official Red Hat
+labs, exam questions or scoring criteria. They cover selected skills only.
 
-| Track | Exercise | Practice goal |
+| Exercise | Related Red Hat coursework | Public objective practiced |
 | --- | --- | --- |
-| EX280 | [Budget for a rolling update](practice/project-quota.md) | Size CPU, memory and pod quotas for a surge |
-| EX280 | [An admitted route returns 503](practice/route-service.md) | Trace a Service selector mismatch |
-| EX280 | [The pending volume](practice/storage-binding.md) | Distinguish delayed binding from a provisioning error |
-| EX316 | [VM shutdown behavior](practice/vm-lifecycle.md) | Choose a run strategy and validate a patch |
+| [Project quota](practice/project-quota.md) | [DO280](https://www.redhat.com/en/services/training/red-hat-openshift-administration-ii-configuring-a-production-cluster) | [EX280](https://www.redhat.com/en/services/training/red-hat-certified-openshift-administrator-exam) · Set a project quota |
+| [Route and Service](practice/route-service.md) | [DO180](https://www.redhat.com/en/services/training/red-hat-openshift-administration-i-operating-a-production-cluster) | [EX280](https://www.redhat.com/en/services/training/red-hat-certified-openshift-administrator-exam) · Configure a Service using labels and selectors |
+| [Persistent volume claim](practice/storage-binding.md) | [DO180](https://www.redhat.com/en/services/training/red-hat-openshift-administration-i-operating-a-production-cluster) | [EX180](https://www.redhat.com/en/services/training/ex180-red-hat-certified-technologist-in-openshift-exam) · Request persistent storage for an application |
+| [VM lifecycle](practice/vm-lifecycle.md) | [DO156](https://www.redhat.com/en/services/training/do156-red-hat-openshift-virtualization-administration-i-operating-virtual-machines) and [DO256](https://www.redhat.com/en/services/training/do256-red-hat-openshift-virtualization-administration-ii-configuring-production-virtual-machines) | [EX316](https://www.redhat.com/en/services/training/red-hat-certified-specialist-openshift-virtualization-ex316) · Update a VM run strategy |
+
+**How to use the map.** EX280 also expects the skills of a Red Hat Certified
+Technologist in OpenShift. The storage exercise builds that foundation.
+Delayed binding is an extra troubleshooting example, not a separately listed
+EX280 objective. The VM exercise focuses on one part of EX316. It does not
+cover the entire virtualization curriculum.
+
+**Version check.** Reviewed on 19 December 2026 against the linked English
+exam pages for OpenShift 4.22 (EX180 and EX280) and 4.18 (EX316). Check
+the objectives for the version you book. Course and exam releases can differ.
+
+Try the tasks before expanding the solutions. The optional CLI previews
+require an authorized lab with the described resources and permissions.
+A server dry run checks admission without saving the change. It cannot
+demonstrate runtime behavior. The Python examples are optional study aids.
 
 ## Test locally
 
