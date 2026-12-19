@@ -5,6 +5,21 @@ Run the examples on a laptop with Python 3.9+ and no third-party packages.
 Live checks also need an authenticated `oc` client and permission to list
 the requested resource.
 
+## Kube Review · read-only Kubernetes agent
+
+[Agent guide](agent/README.md) · [Python source](agent/kube_review.py) · [Optional access roles](agent/rbac.yaml)
+
+Review workload health, security settings and resource usage. Include existing
+Trivy Operator findings on request. Collect local metrics history for trial
+CPU and memory requests. Python 3.10+ and no third-party packages.
+
+```bash
+python3 agent/kube_review.py --demo
+```
+
+The offline demo intentionally returns 1 for a synthetic high-severity finding.
+The agent has no write or remediation mode.
+
 ## Start with a saved example
 
 ```bash
