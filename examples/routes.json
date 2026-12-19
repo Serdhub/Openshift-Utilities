@@ -1,0 +1,57 @@
+{
+  "kind": "List",
+  "items": [
+    {
+      "kind": "Route",
+      "metadata": {
+        "name": "web",
+        "namespace": "demo"
+      },
+      "spec": {},
+      "status": {
+        "ingress": [
+          {
+            "routerName": "external",
+            "conditions": [
+              {
+                "type": "Admitted",
+                "status": "True"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "Route",
+      "metadata": {
+        "name": "api",
+        "namespace": "demo"
+      },
+      "spec": {},
+      "status": {
+        "ingress": [
+          {
+            "routerName": "external",
+            "conditions": [
+              {
+                "type": "Admitted",
+                "status": "True"
+              }
+            ]
+          },
+          {
+            "routerName": "internal",
+            "conditions": [
+              {
+                "type": "Admitted",
+                "status": "False",
+                "reason": "HostAlreadyClaimed"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

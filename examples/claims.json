@@ -1,0 +1,29 @@
+{
+  "kind": "List",
+  "items": [
+    {
+      "kind": "PersistentVolumeClaim",
+      "metadata": {
+        "name": "data",
+        "namespace": "demo"
+      },
+      "spec": {},
+      "status": {
+        "phase": "Bound"
+      }
+    },
+    {
+      "kind": "PersistentVolumeClaim",
+      "metadata": {
+        "name": "cache",
+        "namespace": "demo"
+      },
+      "spec": {
+        "storageClassName": "zonal"
+      },
+      "status": {
+        "phase": "Pending"
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "kind": "List",
+  "items": [
+    {
+      "kind": "MachineConfigPool",
+      "metadata": {
+        "name": "master"
+      },
+      "spec": {},
+      "status": {
+        "machineCount": 3,
+        "readyMachineCount": 3,
+        "updatedMachineCount": 3,
+        "degradedMachineCount": 0,
+        "conditions": [
+          {
+            "type": "Updated",
+            "status": "True"
+          },
+          {
+            "type": "Updating",
+            "status": "False"
+          },
+          {
+            "type": "Degraded",
+            "status": "False"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "MachineConfigPool",
+      "metadata": {
+        "name": "worker"
+      },
+      "spec": {},
+      "status": {
+        "machineCount": 3,
+        "readyMachineCount": 2,
+        "updatedMachineCount": 2,
+        "degradedMachineCount": 0,
+        "conditions": [
+          {
+            "type": "Updated",
+            "status": "False"
+          },
+          {
+            "type": "Updating",
+            "status": "True"
+          },
+          {
+            "type": "Degraded",
+            "status": "False"
+          }
+        ]
+      }
+    }
+  ]
+}

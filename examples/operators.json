@@ -1,0 +1,51 @@
+{
+  "kind": "List",
+  "items": [
+    {
+      "kind": "ClusterOperator",
+      "metadata": {
+        "name": "dns"
+      },
+      "spec": {},
+      "status": {
+        "conditions": [
+          {
+            "type": "Available",
+            "status": "True"
+          },
+          {
+            "type": "Degraded",
+            "status": "False"
+          },
+          {
+            "type": "Progressing",
+            "status": "False"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "ClusterOperator",
+      "metadata": {
+        "name": "network"
+      },
+      "spec": {},
+      "status": {
+        "conditions": [
+          {
+            "type": "Available",
+            "status": "True"
+          },
+          {
+            "type": "Degraded",
+            "status": "True"
+          },
+          {
+            "type": "Progressing",
+            "status": "False"
+          }
+        ]
+      }
+    }
+  ]
+}

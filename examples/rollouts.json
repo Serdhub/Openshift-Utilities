@@ -1,0 +1,41 @@
+{
+  "kind": "List",
+  "items": [
+    {
+      "kind": "Deployment",
+      "metadata": {
+        "name": "web",
+        "namespace": "demo",
+        "generation": 3
+      },
+      "spec": {
+        "replicas": 3
+      },
+      "status": {
+        "observedGeneration": 3,
+        "replicas": 3,
+        "updatedReplicas": 3,
+        "readyReplicas": 3,
+        "availableReplicas": 3
+      }
+    },
+    {
+      "kind": "Deployment",
+      "metadata": {
+        "name": "api",
+        "namespace": "demo",
+        "generation": 3
+      },
+      "spec": {
+        "replicas": 3
+      },
+      "status": {
+        "observedGeneration": 3,
+        "replicas": 3,
+        "updatedReplicas": 2,
+        "readyReplicas": 2,
+        "availableReplicas": 2
+      }
+    }
+  ]
+}
