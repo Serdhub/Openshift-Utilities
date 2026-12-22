@@ -131,3 +131,7 @@ expose key names. It cannot establish database consistency or reliably
 detect empty values. Review it before considering any use.
 
 Independent community material. No affiliation with the Red Hat exam program.
+
+---
+
+Need structured AI prompts for incident troubleshooting? → [DevOps AI Prompt Pack](https://serdhub.gumroad.com/l/devops-ai-prompt-pack) (free sample included)
